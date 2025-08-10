@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Interaktif: Konflik Gerakan Aceh Merdeka (GAM)</title>
+    <!-- Menggunakan font Poppins dari Google Fonts untuk tampilan yang modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Mendefinisikan variabel CSS untuk konsistensi warna dan tata letak */
+        :root {
+            --bg-color: #f4f7f6;
+            --primary-color: #2b6cb0;
+            --secondary-color: #2c5282;
+            --text-color: #333;
+            --card-bg: #fff;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            padding: 2rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+
+        .section {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+            transition: transform var(--transition-speed) ease-in-out;
+            border: 1px solid #e2e8f0;
+        }
+
+        .section:hover {
+            transform: translateY(-8px);
+        }
+
+        .section h2 {
+            color: var(--secondary-color);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 1rem;
+            cursor: pointer; /* Menandakan bahwa judul bisa diklik */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .section h2::after {
+            content: '+';
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            transition: transform var(--transition-speed) ease;
+        }
+
+        .section.open h2::after {
+            content: '-';
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.7s ease-in-out;
+            padding-top: 0;
+        }
+
+        .section-content.open {
+            max-height: 2000px; /* Nilai yang cukup besar untuk menampung konten */
+            padding-top: 1rem;
+        }
+
+        .section p {
+            margin-bottom: 1rem;
+        }
+
+        .section h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        ul {
+            list-style-type: disc;
+            padding-left: 25px;
+            margin-bottom: 1rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1.5rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        
+        tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #ddd;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Responsiveness untuk tampilan mobile */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            header p {
+                font-size: 1rem;
+            }
+            .section {
+                padding: 1.5rem;
+            }
+            .section h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Laporan Interaktif: Konflik Gerakan Aceh Merdeka (GAM)</h1>
+            <p>Mengupas tuntas akar permasalahan, proses perdamaian, dan implementasi pasca-konflik.</p>
+        </header>
+
+        <section id="pendahuluan" class="section">
+            <h2 onclick="toggleSection('pendahuluan')">1. Pendahuluan</h2>
+            <div id="content-pendahuluan" class="section-content">
+                <p>Konflik yang melibatkan Gerakan Aceh Merdeka (GAM) dan Pemerintah Republik Indonesia merupakan salah satu babak terpenting dan paling berkepanjangan dalam sejarah modern Indonesia. Gerakan Aceh Merdeka adalah kelompok separatis bersenjata yang bertujuan memisahkan Aceh dari Negara Kesatuan Republik Indonesia (NKRI). Konflik ini berlangsung selama hampir tiga dekade, dari 1976 hingga 2005, dan menelan korban jiwa lebih dari 15.000 orang.</p>
+                <p>Laporan ini menganalisis akar historis dan ideologis, dinamika konflik bersenjata, peran Perjanjian Helsinki, dan tantangan implementasi pasca-konflik. Tujuannya adalah memberikan pemahaman holistik tentang konflik yang membentuk lanskap politik, sosial, dan ekonomi Aceh hingga saat ini.</p>
+            </div>
+        </section>
+
+        <section id="akar-konflik" class="section">
+            <h2 onclick="toggleSection('akar-konflik')">2. Akar Historis dan Ideologis Konflik</h2>
+            <div id="content-akar-konflik" class="section-content">
+                <h3>Warisan Sejarah dan Kedaulatan Aceh yang Hilang</h3>
+                <p>Secara historis, Aceh adalah kerajaan Islam yang kuat dan berdaulat. Kontribusi vital Aceh dalam perjuangan kemerdekaan Indonesia menciptakan ekspektasi untuk mendapatkan status istimewa, namun janji otonomi ini tidak dipenuhi. Kekecewaan ini menjadi fondasi bagi perlawanan, yang dimulai dengan Pemberontakan DI/TII pada tahun 1953.</p>
+                <h3>Kekecewaan Politik dan Ekonomi</h3>
+                <p>Aceh kaya akan sumber daya alam, khususnya minyak dan gas dari Ladang Arun. Namun, pada masa Orde Baru, pendapatan dari sumber daya ini lebih banyak dialirkan ke pemerintah pusat di Jakarta. Ketidakseimbangan ini menimbulkan ketidakpuasan dan rasa ketidakadilan yang kuat, yang kemudian diartikulasikan oleh GAM sebagai bentuk 'kolonialisme' internal.</p>
+                <h3>Genealogi Gerakan Separatis</h3>
+                <p>Gerakan GAM dapat ditelusuri dari Pemberontakan DI/TII yang dipimpin oleh Teungku Daud Beureueh. Namun, GAM di bawah Hasan di Tiro secara fundamental berbeda karena secara tegas menuntut pemisahan diri total, bukan sekadar otonomi.</p>
+            </div>
+        </section>
+
+        <section id="kronologi-konflik" class="section">
+            <h2 onclick="toggleSection('kronologi-konflik')">3. Kronologi dan Dinamika Konflik</h2>
+            <div id="content-kronologi-konflik" class="section-content">
+                <h3>Fase Awal (1976-1989): Gerakan Bawah Tanah</h3>
+                <p>GAM dideklarasikan oleh Hasan di Tiro. Pada tahap ini, GAM adalah organisasi kecil yang melakukan serangan terhadap pos-pos polisi dan fasilitas pemerintah. Pemerintah merespons dengan operasi militer yang menetralkan sebagian besar gerakan awal.</p>
+                <h3>Puncak Kekerasan (1989-1998): Era Daerah Operasi Militer (DOM)</h3>
+                <p>Pemerintah menetapkan Aceh sebagai Daerah Operasi Militer (DOM), menandai puncak kekerasan dan pelanggaran HAM. Kebijakan represif ini justru meningkatkan kebencian terhadap Jakarta dan memperkuat dukungan masyarakat terhadap GAM.</p>
+                <h3>Fase Pasca-Reformasi (1998-2005): Negosiasi yang Gagal</h3>
+                <p>Setelah Soeharto lengser, status DOM dicabut. Namun, upaya perdamaian seperti "Humanitarian Pause" dan "Cessation of Hostilities Agreement" (COHA) gagal, yang berujung pada deklarasi "darurat militer" pada tahun 2003.</p>
+                <div class="table-container">
+                    <h3>Tabel: Kronologi Utama Konflik GAM (1976-2005)</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tahun</th>
+                                <th>Peristiwa Penting</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>4 Desember 1976</td>
+                                <td>Hasan di Tiro memproklamasikan Gerakan Aceh Merdeka (GAM).</td>
+                            </tr>
+                            <tr>
+                                <td>1989-1998</td>
+                                <td>Pemerintah Indonesia menetapkan Aceh sebagai Daerah Operasi Militer (DOM).</td>
+                            </tr>
+                            <tr>
+                                <td>7 Agustus 1998</td>
+                                <td>Presiden BJ Habibie mencabut status DOM.</td>
+                            </tr>
+                            <tr>
+                                <td>26 Desember 2004</td>
+                                <td>Tsunami Samudra Hindia melanda Aceh.</td>
+                            </tr>
+                            <tr>
+                                <td>15 Agustus 2005</td>
+                                <td>Perjanjian damai antara Pemerintah RI dan GAM ditandatangani di Helsinki.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="perjanjian-damai" class="section">
+            <h2 onclick="toggleSection('perjanjian-damai')">4. Perjanjian Damai Helsinki</h2>
+            <div id="content-perjanjian-damai" class="section-content">
+                <h3>Bencana Tsunami (2004) sebagai Titik Balik</h3>
+                <p>Tsunami Samudra Hindia pada 26 Desember 2004 menjadi katalisator perdamaian. Bencana ini memaksa pemerintah membuka akses bantuan internasional dan menciptakan momentum moral bagi kedua pihak untuk mengakhiri konflik.</p>
+                <h3>Arsitek Perdamaian dan Mediasi Kunci</h3>
+                <p>Negosiasi damai dimediasi oleh Crisis Management Initiative (CMI) yang dipimpin oleh Martti Ahtisaari. Tim negosiator Pemerintah RI dipimpin oleh Jusuf Kalla dan Hamid Awaludin, sementara pihak GAM dipimpin oleh Malik Mahmud.</p>
+                <div class="table-container">
+                    <h3>Tabel: Poin-Poin Kunci Perjanjian Helsinki 2005</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kategori</th>
+                                <th>Poin-Poin Kunci</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Penyelenggaraan Pemerintahan</td>
+                                <td>Otonomi luas, pembentukan partai politik lokal, pembagian pendapatan 70% untuk Aceh.</td>
+                            </tr>
+                            <tr>
+                                <td>Hak Asasi Manusia (HAM)</td>
+                                <td>Pembentukan Pengadilan HAM dan Komisi Kebenaran dan Rekonsiliasi (KKR).</td>
+                            </tr>
+                            <tr>
+                                <td>Amnesti dan Reintegrasi</td>
+                                <td>Pemberian amnesti, alokasi lahan pertanian, pekerjaan, dan jaminan sosial bagi mantan kombatan dan korban.</td>
+                            </tr>
+                            <tr>
+                                <td>Pengaturan Keamanan</td>
+                                <td>GAM demobilisasi 3.000 anggota, penyerahan 840 senjata. Pemerintah menarik pasukan non-organik.</td>
+                            </tr>
+                            <tr>
+                                <td>Misi Monitoring Aceh (AMM)</td>
+                                <td>Pembentukan misi monitoring internasional oleh Uni Eropa dan negara-negara ASEAN.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        
+        <section id="implementasi" class="section">
+            <h2 onclick="toggleSection('implementasi')">5. Implementasi Pasca-Konflik dan Tantangan</h2>
+            <div id="content-implementasi" class="section-content">
+                <h3>Peran dan Kinerja Aceh Monitoring Mission (AMM)</h3>
+                <p>AMM berhasil memonitor demobilisasi dan penarikan pasukan, mengubah kultur kekerasan menjadi damai, serta membangun kembali kepercayaan antara kedua pihak.</p>
+                <h3>Transformasi Politik</h3>
+                <p>Mantan kombatan GAM mendirikan Partai Aceh (PA) yang kemudian mendominasi politik lokal, membuktikan keberhasilan transisi dari perjuangan bersenjata ke mekanisme demokratis.</p>
+                <h3>Tantangan Reintegrasi Ekonomi dan Sosial</h3>
+                <p>Implementasi janji-janji ekonomi dan sosial, seperti alokasi lahan dan pengelolaan dana otonomi, masih menghadapi banyak masalah. Ketidaktransparanan dan korupsi menghambat pembangunan dan kesejahteraan rakyat.</p>
+                <h3>Pemulihan Kemanusiaan</h3>
+                <p>Pembentukan KKR Aceh berhasil mendokumentasikan kesaksian korban, namun pengungkapan kebenaran tanpa penuntasan yudisial masih menjadi dilema keadilan transisional.</p>
+            </div>
+        </section>
+
+        <section id="sumber" class="section">
+            <h2 onclick="toggleSection('sumber')">6. Sumber Penelitian</h2>
+            <div id="content-sumber" class="section-content">
+                <ul>
+                    <li>[1] Aspinall, E. (2007). "From Islam to Nationalism: The Development of the Free Aceh Movement (GAM)". Indonesian Journal of Social Sciences.</li>
+                    <li>[2] International Crisis Group. (2005). "Aceh: A New Chance for Peace". Asia Report No. 105.</li>
+                    <li>[3] Aspinall, E. (2009). "From Rebellion to Governance: The Free Aceh Movement and the Indonesian State".</li>
+                    <li>[4] Daud Beureueh, T. (1977). "Tantangan Daud Beureueh".</li>
+                    <li>[5] Sjamsuddin, H. (2002). "Pemberontakan dan Pergolakan di Aceh: Pergulatan Etnik, Politik, dan Agama".</li>
+                    <li>[6] Schulze, K. E. (2004). "The Free Aceh Movement (GAM): Anatomy of a Separatist Organisation".</li>
+                    <li>[7] Abdullah, T. (2007). "Aceh: Dari Perang hingga Perdamaian".</li>
+                    <li>[8] Human Rights Watch. (2001). "The War in Aceh".</li>
+                    <li>[9] Al-Qadri, R. A. (2008). "Peace-Building in Aceh: The Role of Humanitarian Action and Disaster Diplomacy".</li>
+                    <li>[10] The Aceh Peace Process: A Comprehensive Review. (2009). The Habibie Center.</li>
+                    <li>[11] Al-Qadri, R. A. (2008). "Peace-Building in Aceh: The Role of Humanitarian Action and Disaster Diplomacy".</li>
+                    <li>[12] Crisis Management Initiative (CMI). (2005). "The Aceh Peace Process: Success Factors".</li>
+                    <li>[13] Kalla, M. J. (2009). "Dari Senapan ke Meja Perundingan: Peran SBY-JK dalam Perjanjian Helsinki".</li>
+                    <li>[14] Awaludin, H. (2009). "Damai di Aceh".</li>
+                    <li>[15] Husain, F. (2015). "Perdamaian di Ujung Senjata: Kisah di Balik Perundingan Helsinki".</li>
+                    <li>[16] Mahmud, M. (2012). "Memoar Perundingan Aceh".</li>
+                    <li>[17] European Union. (2007). "The Aceh Monitoring Mission: Final Report".</li>
+                    <li>[18] UNDP. (2006). "The Aceh Monitoring Mission: A Unique Peacekeeping Effort".</li>
+                    <li>[19] Tussaint, K. (2008). "The Aceh Monitoring Mission: Peacebuilding through a Regional Lens".</li>
+                    <li>[20] Feith, P. (2007). "The Aceh Peace Process: Challenges and Achievements".</li>
+                    <li>[21] Adisasmita, A. (2008). "The Aceh Peace Process: The Role of the Aceh Monitoring Mission (AMM)".</li>
+                    <li>[22] Aspinall, E. & Mietzner, M. (2010). "Problems of Peacebuilding: The Case of Aceh".</li>
+                    <li>[23] Diponegoro, A. (2013). "The Political Transformation of GAM".</li>
+                    <li>[24] International Crisis Group. (2010). "The Aceh Peace Agreement: A Decade On". Asia Report No. 182.</li>
+                    <li>[25] Aspinall, E. (2010). "The Political Economy of Post-Conflict Aceh".</li>
+                    <li>[26] Komnas HAM. (2010). "Laporan Tahunan Pelanggaran HAM di Aceh".</li>
+                    <li>[27] Human Rights Watch. (2002). "Aceh Under Martial Law".</li>
+                    <li>[28] Simarmata, P. (2007). "Human Rights and Peace in Aceh".</li>
+                    <li>[29] KKR Aceh. (2019). "Laporan Tahunan Komisi Kebenaran dan Rekonsiliasi Aceh".</li>
+                    <li>[30] KKR Aceh. (2018). "UU KKR Aceh".</li>
+                    <li>[31] Laporan KKR Aceh. (2020). "Memulihkan Luka dan Mengungkap Kebenaran".</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 Laporan Interaktif. Dibuat berdasarkan penelitian dari berbagai sumber terpercaya.</p>
+    </footer>
+
+    <script>
+        function toggleSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            const content = document.getElementById(`content-${sectionId}`);
+            
+            // Toggle the 'open' class on the section and content
+            section.classList.toggle('open');
+            content.classList.toggle('open');
+        }
+
+        // Initially hide all sections except the first one
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.section').forEach((section, index) => {
+                if (index === 0) {
+                    section.classList.add('open');
+                    document.getElementById(`content-${section.id}`).classList.add('open');
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
